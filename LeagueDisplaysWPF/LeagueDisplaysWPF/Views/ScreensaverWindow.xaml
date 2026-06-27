@@ -1,0 +1,68 @@
+<Window x:Class="LeagueDisplaysWPF.Views.ScreensaverWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="League Displays" WindowStyle="None"
+        ResizeMode="NoResize" Topmost="True"
+        Background="Black" ShowInTaskbar="False"
+        KeyDown="OnKeyDown" MouseDown="OnMouseDown" MouseMove="OnMouseMove">
+
+    <Grid x:Name="Root">
+        <!-- Slide A -->
+        <Image x:Name="SlideA" Stretch="UniformToFill" RenderTransformOrigin="0.5,0.5">
+            <Image.RenderTransform>
+                <ScaleTransform x:Name="ScaleA" ScaleX="1" ScaleY="1"/>
+            </Image.RenderTransform>
+        </Image>
+
+        <!-- Slide B -->
+        <Image x:Name="SlideB" Stretch="UniformToFill" Opacity="0" RenderTransformOrigin="0.5,0.5">
+            <Image.RenderTransform>
+                <ScaleTransform x:Name="ScaleB" ScaleX="1" ScaleY="1"/>
+            </Image.RenderTransform>
+        </Image>
+
+        <!-- Gradient overlay -->
+        <Rectangle IsHitTestVisible="False">
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                    <GradientStop Color="#DD010A13" Offset="0"/>
+                    <GradientStop Color="#44010A13" Offset="0.35"/>
+                    <GradientStop Color="Transparent"  Offset="0.7"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- Champion info -->
+        <StackPanel x:Name="ChampInfo" VerticalAlignment="Bottom" HorizontalAlignment="Left"
+                    Margin="64,0,0,64" Opacity="0">
+            <TextBlock x:Name="ChampNameLabel"
+                       FontSize="52" FontWeight="Black" Foreground="#C8AA6E"
+                       FontFamily="Segoe UI" LetterSpacing="4"/>
+            <Rectangle Height="2" Width="56" HorizontalAlignment="Left" Margin="0,8,0,0">
+                <Rectangle.Fill>
+                    <LinearGradientBrush>
+                        <GradientStop Color="#C8AA6E" Offset="0"/>
+                        <GradientStop Color="Transparent" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <TextBlock x:Name="SkinNameLabel"
+                       FontSize="13" Foreground="#8A7248"
+                       FontFamily="Segoe UI" LetterSpacing="5"
+                       Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <!-- Logo -->
+        <TextBlock Text="LEAGUE DISPLAYS" VerticalAlignment="Top" HorizontalAlignment="Right"
+                   Margin="0,36,52,0" Foreground="#40C8AA6E" FontSize="10"
+                   LetterSpacing="5" FontFamily="Segoe UI"/>
+
+        <!-- Progress bar -->
+        <Rectangle x:Name="ProgressBar" Height="2" VerticalAlignment="Bottom"
+                   HorizontalAlignment="Left" Width="0" Fill="#C8AA6E">
+            <Rectangle.Effect>
+                <DropShadowEffect Color="#C8AA6E" BlurRadius="6" ShadowDepth="0"/>
+            </Rectangle.Effect>
+        </Rectangle>
+    </Grid>
+</Window>

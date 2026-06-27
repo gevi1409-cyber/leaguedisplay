@@ -1,0 +1,177 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ── Colors ───────────────────────────────────────────────────── -->
+    <Color x:Key="C_BG">#050A12</Color>
+    <Color x:Key="C_Panel">#0C1420</Color>
+    <Color x:Key="C_Card">#101C2C</Color>
+    <Color x:Key="C_CardHover">#172538</Color>
+    <Color x:Key="C_Gold">#C8AA6E</Color>
+    <Color x:Key="C_GoldDim">#8A7248</Color>
+    <Color x:Key="C_Text">#C0A060</Color>
+    <Color x:Key="C_TextDim">#5A4A30</Color>
+    <Color x:Key="C_Border">#1E2D3D</Color>
+    <Color x:Key="C_Accent">#0BC4E3</Color>
+
+    <SolidColorBrush x:Key="BG"        Color="{StaticResource C_BG}"/>
+    <SolidColorBrush x:Key="Panel"     Color="{StaticResource C_Panel}"/>
+    <SolidColorBrush x:Key="Card"      Color="{StaticResource C_Card}"/>
+    <SolidColorBrush x:Key="CardHover" Color="{StaticResource C_CardHover}"/>
+    <SolidColorBrush x:Key="Gold"      Color="{StaticResource C_Gold}"/>
+    <SolidColorBrush x:Key="GoldDim"   Color="{StaticResource C_GoldDim}"/>
+    <SolidColorBrush x:Key="TextBrush" Color="{StaticResource C_Text}"/>
+    <SolidColorBrush x:Key="TextDim"   Color="{StaticResource C_TextDim}"/>
+    <SolidColorBrush x:Key="Border"    Color="{StaticResource C_Border}"/>
+    <SolidColorBrush x:Key="Accent"    Color="{StaticResource C_Accent}"/>
+    <SolidColorBrush x:Key="Transparent" Color="Transparent"/>
+
+    <!-- ── Fonts ──────────────────────────────────────────────────────── -->
+    <FontFamily x:Key="LolFont">Segoe UI, Arial</FontFamily>
+
+    <!-- ── Window style ──────────────────────────────────────────────── -->
+    <Style TargetType="Window">
+        <Setter Property="Background"   Value="{StaticResource BG}"/>
+        <Setter Property="Foreground"   Value="{StaticResource TextBrush}"/>
+        <Setter Property="FontFamily"   Value="{StaticResource LolFont}"/>
+        <Setter Property="FontSize"     Value="13"/>
+    </Style>
+
+    <!-- ── Button ────────────────────────────────────────────────────── -->
+    <Style x:Key="GoldButton" TargetType="Button">
+        <Setter Property="Background"   Value="{StaticResource Card}"/>
+        <Setter Property="Foreground"   Value="{StaticResource Gold}"/>
+        <Setter Property="BorderBrush"  Value="{StaticResource GoldDim}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding"      Value="16,8"/>
+        <Setter Property="FontFamily"   Value="{StaticResource LolFont}"/>
+        <Setter Property="FontSize"     Value="12"/>
+        <Setter Property="Cursor"       Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource CardHover}"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource Gold}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Background" Value="#0A1420"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource GoldButton}">
+        <Setter Property="Background"  Value="#1A2A3A"/>
+        <Setter Property="Foreground"  Value="{StaticResource Gold}"/>
+        <Setter Property="FontWeight"  Value="SemiBold"/>
+        <Setter Property="Padding"     Value="24,10"/>
+    </Style>
+
+    <!-- ── TextBox ───────────────────────────────────────────────────── -->
+    <Style TargetType="TextBox">
+        <Setter Property="Background"       Value="#0C1824"/>
+        <Setter Property="Foreground"       Value="{StaticResource TextBrush}"/>
+        <Setter Property="BorderBrush"      Value="{StaticResource Border}"/>
+        <Setter Property="BorderThickness"  Value="1"/>
+        <Setter Property="Padding"          Value="8,6"/>
+        <Setter Property="CaretBrush"       Value="{StaticResource Gold}"/>
+        <Setter Property="SelectionBrush"   Value="{StaticResource GoldDim}"/>
+        <Style.Triggers>
+            <Trigger Property="IsFocused" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource GoldDim}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ── ComboBox ──────────────────────────────────────────────────── -->
+    <Style TargetType="ComboBox">
+        <Setter Property="Background"       Value="#0C1824"/>
+        <Setter Property="Foreground"       Value="{StaticResource TextBrush}"/>
+        <Setter Property="BorderBrush"      Value="{StaticResource Border}"/>
+        <Setter Property="BorderThickness"  Value="1"/>
+        <Setter Property="Padding"          Value="8,5"/>
+    </Style>
+
+    <!-- ── CheckBox ──────────────────────────────────────────────────── -->
+    <Style TargetType="CheckBox">
+        <Setter Property="Foreground"   Value="{StaticResource TextBrush}"/>
+        <Setter Property="Cursor"       Value="Hand"/>
+    </Style>
+
+    <!-- ── ScrollBar ─────────────────────────────────────────────────── -->
+    <Style TargetType="ScrollBar">
+        <Setter Property="Background" Value="{StaticResource Panel}"/>
+        <Setter Property="Width"      Value="6"/>
+    </Style>
+
+    <!-- ── ListBox ───────────────────────────────────────────────────── -->
+    <Style TargetType="ListBox">
+        <Setter Property="Background"      Value="{StaticResource Panel}"/>
+        <Setter Property="Foreground"      Value="{StaticResource TextBrush}"/>
+        <Setter Property="BorderBrush"     Value="{StaticResource Border}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <Style TargetType="ListBoxItem">
+        <Setter Property="Foreground"  Value="{StaticResource TextBrush}"/>
+        <Setter Property="Background"  Value="Transparent"/>
+        <Setter Property="Padding"     Value="10,6"/>
+        <Setter Property="Cursor"      Value="Hand"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource CardHover}"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#1E3050"/>
+                <Setter Property="Foreground" Value="{StaticResource Gold}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ── Slider ────────────────────────────────────────────────────── -->
+    <Style TargetType="Slider">
+        <Setter Property="Foreground" Value="{StaticResource Gold}"/>
+    </Style>
+
+    <!-- ── Section header label ──────────────────────────────────────── -->
+    <Style x:Key="SectionHeader" TargetType="TextBlock">
+        <Setter Property="Foreground"   Value="{StaticResource GoldDim}"/>
+        <Setter Property="FontSize"     Value="10"/>
+        <Setter Property="FontWeight"   Value="SemiBold"/>
+        <Setter Property="LetterSpacing" Value="2"/>
+        <Setter Property="Margin"       Value="0,16,0,8"/>
+    </Style>
+
+    <!-- ── Value label ───────────────────────────────────────────────── -->
+    <Style x:Key="ValueLabel" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        <Setter Property="FontSize"   Value="12"/>
+    </Style>
+
+    <!-- ── Separator ─────────────────────────────────────────────────── -->
+    <Style TargetType="Separator">
+        <Setter Property="Background"   Value="{StaticResource Border}"/>
+        <Setter Property="Height"       Value="1"/>
+        <Setter Property="Margin"       Value="0,12"/>
+    </Style>
+
+    <!-- ── Champion card ─────────────────────────────────────────────── -->
+    <Style x:Key="ChampCard" TargetType="Border">
+        <Setter Property="Background"       Value="{StaticResource Card}"/>
+        <Setter Property="BorderBrush"      Value="{StaticResource Border}"/>
+        <Setter Property="BorderThickness"  Value="1"/>
+        <Setter Property="CornerRadius"     Value="4"/>
+        <Setter Property="Cursor"           Value="Hand"/>
+        <Setter Property="Margin"           Value="4"/>
+    </Style>
+
+</ResourceDictionary>

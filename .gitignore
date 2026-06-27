@@ -1,0 +1,36 @@
+## Visual Studio / .NET
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# VS user files
+*.user
+.vs/
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+
+# Rider
+.idea/
+*.DotSettings.user
+
+# Publish output
+publish/
+PublishOutput/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# App runtime data (not code)
+# (settings.json, caches, etc. live in %AppData%\LeagueDisplays — not in the repo)

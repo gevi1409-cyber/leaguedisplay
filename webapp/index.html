@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>League Displays</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background:#010a13;
+      overflow:hidden;
+      width:100vw;
+      height:100vh;
+      font-family:'Segoe UI',Arial,sans-serif;
+      user-select:none;
+    }
+
+    /* ── Slides ── */
+    #slide-a, #slide-b {
+      position:fixed;
+      inset:0;
+      background-size:cover;
+      background-position:center top;
+      opacity:0;
+      transition:opacity 1.6s ease-in-out;
+    }
+    #slide-a.active, #slide-b.active { opacity:1; }
+
+    .kb { animation: kb 14s ease-in-out infinite alternate; }
+    @keyframes kb {
+      0%   { transform: scale(1)    translate(0%,   0%);   }
+      100% { transform: scale(1.07) translate(-1.5%,-1%);  }
+    }
+
+    /* ── Overlay gradients ── */
+    #overlay {
+      position:fixed;
+      inset:0;
+      background:
+        linear-gradient(to top,  rgba(1,10,19,.88) 0%, transparent 38%),
+        linear-gradient(to right, rgba(1,10,19,.45) 0%, transparent 45%);
+      z-index:10;
+      pointer-events:none;
+    }
+
+    /* ── Champion info ── */
+    #info {
+      position:fixed;
+      bottom:64px;
+      left:64px;
+      z-index:20;
+      opacity:0;
+      transform:translateY(12px);
+      transition:opacity .9s ease, transform .9s ease;
+    }
+    #info.show { opacity:1; transform:translateY(0); }
+
+    #champ {
+      font-size:54px;
+      font-weight:700;
+      color:#c8aa6e;
+      letter-spacing:4px;
+      text-transform:uppercase;
+      text-shadow:0 2px 24px rgba(0,0,0,.95);
+      line-height:1;
+    }
+    #divider {
+      width:56px; height:2px;
+      background:linear-gradient(to right,#c8aa6e,transparent);
+      margin:10px 0;
+    }
+    #skin {
+      font-size:15px;
+      color:#9a8460;
+      letter-spacing:5px;
+      text-transform:uppercase;
+      text-shadow:0 1px 10px rgba(0,0,0,.85);
+      min-height:20px;
+    }
+
+    /* ── Progress bar ── */
+    #bar {
+      position:fixed;
+      bottom:0; left:0;
+      height:2px;
+      width:0%;
+      background:#c8aa6e;
+      box-shadow:0 0 8px #c8aa6e88;
+      z-index:30;
+      transition:width linear;
+    }
+
+    /* ── Logo ── */
+    #logo {
+      position:fixed;
+      top:38px; right:52px;
+      z-index:20;
+      opacity:.65;
+      font-size:12px;
+      letter-spacing:5px;
+      color:#c8aa6e;
+      text-transform:uppercase;
+    }
+    #logo span {
+      display:block;
+      width:100%;
+      height:1px;
+      background:linear-gradient(to right,transparent,#c8aa6e44,transparent);
+      margin-top:6px;
+    }
+
+    /* ── Dots ── */
+    #dots {
+      position:fixed;
+      bottom:18px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:30;
+      display:flex;
+      gap:7px;
+      align-items:center;
+    }
+    .dot {
+      width:4px; height:4px;
+      border-radius:50%;
+      background:rgba(200,170,110,.25);
+      transition:all .35s;
+    }
+    .dot.on {
+      background:#c8aa6e;
+      box-shadow:0 0 6px #c8aa6e;
+      width:22px;
+      border-radius:2px;
+    }
+
+    /* ── Loading ── */
+    #load {
+      position:fixed;
+      inset:0;
+      background:#010a13;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      z-index:100;
+      transition:opacity 1.2s ease;
+    }
+    #load.out { opacity:0; pointer-events:none; }
+    .ring {
+      width:52px; height:52px;
+      border:2px solid rgba(200,170,110,.15);
+      border-top-color:#c8aa6e;
+      border-radius:50%;
+      animation:spin 1s linear infinite;
+      margin-bottom:22px;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    #ltxt { color:#7a6a50; font-size:12px; letter-spacing:4px; text-transform:uppercase; }
+  </style>
+</head>
+<body>
+
+<div id="load"><div class="ring"></div><div id="ltxt">League Displays</div></div>
+<div id="overlay"></div>
+<div id="slide-a"></div>
+<div id="slide-b"></div>
+<div id="logo">League Displays<span></span></div>
+<div id="info"><div id="champ"></div><div id="divider"></div><div id="skin"></div></div>
+<div id="dots"></div>
+<div id="bar"></div>
+
+<script>
+// ── Champion list (172 champs, patch 16.11) ─────────────────────────────
+// key: DDragon key | n: display name
+const CHAMPS = [
+  {k:'Aatrox',n:'Aatrox'},{k:'Ahri',n:'Ahri'},{k:'Akali',n:'Akali'},
+  {k:'Akshan',n:'Akshan'},{k:'Alistar',n:'Alistar'},{k:'Ambessa',n:'Ambessa'},
+  {k:'Amumu',n:'Amumu'},{k:'Anivia',n:'Anivia'},{k:'Annie',n:'Annie'},
+  {k:'Aphelios',n:'Aphelios'},{k:'Ashe',n:'Ashe'},{k:'AurelionSol',n:'Aurelion Sol'},
+  {k:'Aurora',n:'Aurora'},{k:'Azir',n:'Azir'},{k:'Bard',n:'Bard'},
+  {k:'Belveth',n:"Bel'Veth"},{k:'Blitzcrank',n:'Blitzcrank'},{k:'Brand',n:'Brand'},
+  {k:'Braum',n:'Braum'},{k:'Briar',n:'Briar'},{k:'Caitlyn',n:'Caitlyn'},
+  {k:'Camille',n:'Camille'},{k:'Cassiopeia',n:'Cassiopeia'},{k:'Chogath',n:"Cho'Gath"},
+  {k:'Corki',n:'Corki'},{k:'Darius',n:'Darius'},{k:'Diana',n:'Diana'},
+  {k:'Draven',n:'Draven'},{k:'DrMundo',n:'Dr. Mundo'},{k:'Ekko',n:'Ekko'},
+  {k:'Elise',n:'Elise'},{k:'Evelynn',n:'Evelynn'},{k:'Ezreal',n:'Ezreal'},
+  {k:'Fiddlesticks',n:'Fiddlesticks'},{k:'Fiora',n:'Fiora'},{k:'Fizz',n:'Fizz'},
+  {k:'Galio',n:'Galio'},{k:'Gangplank',n:'Gangplank'},{k:'Garen',n:'Garen'},
+  {k:'Gnar',n:'Gnar'},{k:'Gragas',n:'Gragas'},{k:'Graves',n:'Graves'},
+  {k:'Gwen',n:'Gwen'},{k:'Hecarim',n:'Hecarim'},{k:'Heimerdinger',n:'Heimerdinger'},
+  {k:'Hwei',n:'Hwei'},{k:'Illaoi',n:'Illaoi'},{k:'Irelia',n:'Irelia'},
+  {k:'Ivern',n:'Ivern'},{k:'Janna',n:'Janna'},{k:'JarvanIV',n:'Jarvan IV'},
+  {k:'Jax',n:'Jax'},{k:'Jayce',n:'Jayce'},{k:'Jhin',n:'Jhin'},
+  {k:'Jinx',n:'Jinx'},{k:'KSante',n:"K'Sante"},{k:'Kaisa',n:"Kai'Sa"},
+  {k:'Kalista',n:'Kalista'},{k:'Karma',n:'Karma'},{k:'Karthus',n:'Karthus'},
+  {k:'Kassadin',n:'Kassadin'},{k:'Katarina',n:'Katarina'},{k:'Kayle',n:'Kayle'},
+  {k:'Kayn',n:'Kayn'},{k:'Kennen',n:'Kennen'},{k:'Khazix',n:"Kha'Zix"},
+  {k:'Kindred',n:'Kindred'},{k:'Kled',n:'Kled'},{k:'KogMaw',n:"Kog'Maw"},
+  {k:'Leblanc',n:'LeBlanc'},{k:'LeeSin',n:'Lee Sin'},{k:'Leona',n:'Leona'},
+  {k:'Lillia',n:'Lillia'},{k:'Lissandra',n:'Lissandra'},{k:'Lucian',n:'Lucian'},
+  {k:'Lulu',n:'Lulu'},{k:'Lux',n:'Lux'},{k:'Malphite',n:'Malphite'},
+  {k:'Malzahar',n:'Malzahar'},{k:'Maokai',n:'Maokai'},{k:'MasterYi',n:'Master Yi'},
+  {k:'Milio',n:'Milio'},{k:'MissFortune',n:'Miss Fortune'},{k:'Mordekaiser',n:'Mordekaiser'},
+  {k:'Morgana',n:'Morgana'},{k:'Naafiri',n:'Naafiri'},{k:'Nami',n:'Nami'},
+  {k:'Nasus',n:'Nasus'},{k:'Nautilus',n:'Nautilus'},{k:'Neeko',n:'Neeko'},
+  {k:'Nidalee',n:'Nidalee'},{k:'Nilah',n:'Nilah'},{k:'Nocturne',n:'Nocturne'},
+  {k:'Nunu',n:'Nunu & Willump'},{k:'Olaf',n:'Olaf'},{k:'Orianna',n:'Orianna'},
+  {k:'Ornn',n:'Ornn'},{k:'Pantheon',n:'Pantheon'},{k:'Poppy',n:'Poppy'},
+  {k:'Pyke',n:'Pyke'},{k:'Qiyana',n:'Qiyana'},{k:'Quinn',n:'Quinn'},
+  {k:'Rakan',n:'Rakan'},{k:'Rammus',n:'Rammus'},{k:'RekSai',n:"Rek'Sai"},
+  {k:'Rell',n:'Rell'},{k:'Renata',n:'Renata Glasc'},{k:'Renekton',n:'Renekton'},
+  {k:'Rengar',n:'Rengar'},{k:'Riven',n:'Riven'},{k:'Rumble',n:'Rumble'},
+  {k:'Ryze',n:'Ryze'},{k:'Samira',n:'Samira'},{k:'Sejuani',n:'Sejuani'},
+  {k:'Senna',n:'Senna'},{k:'Seraphine',n:'Seraphine'},{k:'Sett',n:'Sett'},
+  {k:'Shaco',n:'Shaco'},{k:'Shen',n:'Shen'},{k:'Shyvana',n:'Shyvana'},
+  {k:'Singed',n:'Singed'},{k:'Sion',n:'Sion'},{k:'Sivir',n:'Sivir'},
+  {k:'Skarner',n:'Skarner'},{k:'Smolder',n:'Smolder'},{k:'Sona',n:'Sona'},
+  {k:'Soraka',n:'Soraka'},{k:'Swain',n:'Swain'},{k:'Sylas',n:'Sylas'},
+  {k:'Syndra',n:'Syndra'},{k:'TahmKench',n:'Tahm Kench'},{k:'Taliyah',n:'Taliyah'},
+  {k:'Talon',n:'Talon'},{k:'Taric',n:'Taric'},{k:'Teemo',n:'Teemo'},
+  {k:'Thresh',n:'Thresh'},{k:'Tristana',n:'Tristana'},{k:'Trundle',n:'Trundle'},
+  {k:'Tryndamere',n:'Tryndamere'},{k:'TwistedFate',n:'Twisted Fate'},{k:'Twitch',n:'Twitch'},
+  {k:'Udyr',n:'Udyr'},{k:'Urgot',n:'Urgot'},{k:'Varus',n:'Varus'},
+  {k:'Vayne',n:'Vayne'},{k:'Veigar',n:'Veigar'},{k:'Velkoz',n:"Vel'Koz"},
+  {k:'Vex',n:'Vex'},{k:'Vi',n:'Vi'},{k:'Viego',n:'Viego'},
+  {k:'Viktor',n:'Viktor'},{k:'Vladimir',n:'Vladimir'},{k:'Volibear',n:'Volibear'},
+  {k:'Warwick',n:'Warwick'},{k:'Xayah',n:'Xayah'},{k:'Xerath',n:'Xerath'},
+  {k:'XinZhao',n:'Xin Zhao'},{k:'Yasuo',n:'Yasuo'},{k:'Yone',n:'Yone'},
+  {k:'Yorick',n:'Yorick'},{k:'Yuumi',n:'Yuumi'},{k:'Zac',n:'Zac'},
+  {k:'Zed',n:'Zed'},{k:'Zeri',n:'Zeri'},{k:'Ziggs',n:'Ziggs'},
+  {k:'Zilean',n:'Zilean'},{k:'Zoe',n:'Zoe'},{k:'Zyra',n:'Zyra'},
+  {k:'Mel',n:'Mel'},{k:'MonkeyKing',n:'Wukong'}
+];
+
+const IMG = 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash';
+const DURATION = 10000;
+const DOTS_N   = 7;
+
+// ── DOM refs ──────────────────────────────────────────────────────────────
+const loadEl  = document.getElementById('load');
+const slideA  = document.getElementById('slide-a');
+const slideB  = document.getElementById('slide-b');
+const champEl = document.getElementById('champ');
+const skinEl  = document.getElementById('skin');
+const infoEl  = document.getElementById('info');
+const dotsEl  = document.getElementById('dots');
+const barEl   = document.getElementById('bar');
+
+// ── Build initial playlist (only _0 — default splash per champ) ───────────
+function shuffle(a) {
+  const r = [...a];
+  for (let i = r.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [r[i],r[j]] = [r[j],r[i]];
+  }
+  return r;
+}
+
+// playlist entry: { k, num, name, skin }
+let playlist = shuffle(CHAMPS.map(c => ({k:c.k, num:0, name:c.n, skin:''})));
+let idx = 0;
+let curSlide = slideA, nxtSlide = slideB;
+let timer = null;
+
+// ── Dots ──────────────────────────────────────────────────────────────────
+for (let i=0; i<DOTS_N; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot';
+  dotsEl.appendChild(d);
+}
+function updateDots(i) {
+  dotsEl.querySelectorAll('.dot').forEach((d,j) => d.classList.toggle('on', j === i % DOTS_N));
+}
+
+// ── Preload image (returns true if loaded ok) ─────────────────────────────
+function preload(url) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onload  = () => res(true);
+    img.onerror = () => res(false);
+    img.src = url;
+  });
+}
+
+// ── Show a slide ──────────────────────────────────────────────────────────
+async function showSlide(i) {
+  const item = playlist[i % playlist.length];
+  const url  = `${IMG}/${item.k}_${item.num}.jpg`;
+
+  const ok = await preload(url);
+  if (!ok) { showSlide(i+1); return; }
+
+  // Set image & reset Ken Burns
+  nxtSlide.style.backgroundImage = `url('${url}')`;
+  nxtSlide.classList.remove('kb');
+  void nxtSlide.offsetWidth; // reflow
+  nxtSlide.classList.add('kb');
+
+  // Crossfade
+  nxtSlide.classList.add('active');
+  curSlide.classList.remove('active');
+  [curSlide, nxtSlide] = [nxtSlide, curSlide];
+
+  // Info text
+  infoEl.classList.remove('show');
+  setTimeout(() => {
+    champEl.textContent = item.name.toUpperCase();
+    skinEl.textContent  = item.skin || '';
+    infoEl.classList.add('show');
+  }, 500);
+
+  updateDots(i);
+
+  // Progress bar
+  clearTimeout(timer);
+  barEl.style.transition = 'none';
+  barEl.style.width = '0%';
+  void barEl.offsetWidth;
+  barEl.style.transition = `width ${DURATION}ms linear`;
+  barEl.style.width = '100%';
+
+  timer = setTimeout(() => { idx++; showSlide(idx); }, DURATION);
+}
+
+// ── Kick off ──────────────────────────────────────────────────────────────
+// Fade out loading after a brief moment, then start
+setTimeout(() => {
+  loadEl.classList.add('out');
+  setTimeout(() => loadEl.style.display = 'none', 1300);
+  showSlide(idx);
+}, 600);
+
+// ── Background: discover skins via image probing ──────────────────────────
+// For each champion try _1, _2, ... until 404. Add found skins to playlist.
+(async () => {
+  await new Promise(r => setTimeout(r, 3000)); // wait 3s before probing
+
+  for (const c of CHAMPS) {
+    let num = 1;
+    while (num < 30) { // max 30 skins per champ
+      const url = `${IMG}/${c.k}_${num}.jpg`;
+      const ok = await preload(url);
+      if (!ok) break;
+
+      // Insert at a random future position
+      const entry = { k: c.k, num, name: c.n, skin: `Skin ${num}` };
+      const insertAt = Math.max(idx + 5, Math.floor(Math.random() * playlist.length));
+      playlist.splice(insertAt, 0, entry);
+      num++;
+
+      // Small delay to avoid hammering CDN
+      await new Promise(r => setTimeout(r, 80));
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<Window x:Class="LeagueDisplaysWPF.Views.SkinPickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Skins" Height="560" Width="700"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BG}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource Panel}"
+                BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1">
+            <Grid Margin="16,0">
+                <TextBlock x:Name="TitleLabel" FontSize="14" FontWeight="Bold"
+                           Foreground="{StaticResource Gold}" VerticalAlignment="Center"
+                           LetterSpacing="2"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                            VerticalAlignment="Center" Spacing="8">
+                    <Button Content="Todos" Style="{StaticResource GoldButton}"
+                            Padding="10,4" Click="SelAll_Click"/>
+                    <Button Content="Ninguno" Style="{StaticResource GoldButton}"
+                            Padding="10,4" Click="SelNone_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Skin grid -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <WrapPanel x:Name="SkinWrap" Margin="8" Orientation="Horizontal"/>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="{StaticResource Panel}"
+                BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0">
+            <Button Content="✓  Aplicar y cerrar" HorizontalAlignment="Center"
+                    Style="{StaticResource PrimaryButton}" VerticalAlignment="Center"
+                    Click="Apply_Click"/>
+        </Border>
+    </Grid>
+</Window>

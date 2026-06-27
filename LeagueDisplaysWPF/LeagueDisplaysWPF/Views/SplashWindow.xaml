@@ -1,0 +1,68 @@
+<Window x:Class="LeagueDisplaysWPF.Views.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="League Displays" Height="340" Width="560"
+        WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" WindowStartupLocation="CenterScreen"
+        Topmost="True" ResizeMode="NoResize"
+        ShowInTaskbar="False">
+
+    <Border Background="#050A12" BorderBrush="#1E2D3D" BorderThickness="1">
+        <Grid>
+            <!-- Background glow -->
+            <Ellipse Width="400" Height="200" VerticalAlignment="Bottom"
+                     HorizontalAlignment="Center" Margin="0,0,0,-80">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#15C8AA6E" Offset="0"/>
+                        <GradientStop Color="Transparent" Offset="1"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                <!-- Logo text -->
+                <TextBlock Text="LEAGUE" FontSize="42" FontWeight="Black"
+                           Foreground="#C8AA6E" LetterSpacing="12"
+                           HorizontalAlignment="Center" FontFamily="Segoe UI"/>
+                <TextBlock Text="DISPLAYS" FontSize="18" FontWeight="Light"
+                           Foreground="#8A7248" LetterSpacing="10"
+                           HorizontalAlignment="Center" FontFamily="Segoe UI"
+                           Margin="0,-4,0,0"/>
+
+                <!-- Gold divider -->
+                <Rectangle Height="1" Width="200" Margin="0,20,0,0">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush>
+                            <GradientStop Color="Transparent" Offset="0"/>
+                            <GradientStop Color="#C8AA6E"     Offset="0.5"/>
+                            <GradientStop Color="Transparent" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+
+                <!-- Loading bar -->
+                <Grid Margin="0,28,0,0" Width="300">
+                    <Rectangle Height="2" Fill="#1E2D3D" RadiusX="1" RadiusY="1"/>
+                    <Rectangle x:Name="LoadBar" Height="2" HorizontalAlignment="Left"
+                               Width="0" Fill="#C8AA6E" RadiusX="1" RadiusY="1">
+                        <Rectangle.Effect>
+                            <DropShadowEffect Color="#C8AA6E" BlurRadius="6" ShadowDepth="0"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+                </Grid>
+
+                <TextBlock x:Name="StatusText" Text="Inicializando..."
+                           Foreground="#5A4A30" FontSize="10" LetterSpacing="2"
+                           HorizontalAlignment="Center" Margin="0,12,0,0"
+                           FontFamily="Segoe UI"/>
+            </StackPanel>
+
+            <!-- Version -->
+            <TextBlock Text="v2.0.0" Foreground="#2A3A4A" FontSize="9"
+                       VerticalAlignment="Bottom" HorizontalAlignment="Right"
+                       Margin="0,0,12,8"/>
+        </Grid>
+    </Border>
+</Window>
